@@ -1,5 +1,5 @@
 name = "Flashlight"
-version = "0.4.0"
+version = "0.4.1"
 versionTags = {not = {startsWith = "v4."}}
 description = "Lean 4 formalization of the flashlight transformation of copulas (Onken et al., PLoS Comput Biol 2009)"
 keywords = ["math", "copula", "probability", "measure-theory"]
@@ -18,7 +18,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "Flashlight"

@@ -379,7 +379,7 @@ theorem isCopula_flashlightSum {C : (ι → ℝ) → ℝ} (hC : IsCopula C) (S :
         by_cases hiS : i ∈ S <;> simp [kappa, hiS]
       rw [hk, hC.normalized, card_empty, pow_zero, one_mul]
     · intro A _ hA0
-      obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.2 hA0
+      obtain ⟨i, hi⟩ := ne_empty_iff_nonempty.1 hA0
       rw [hC.grounded _ (kappa_mem_unitCube S A one_mem_unitCube) ⟨i, by simp [kappa, hi]⟩,
         mul_zero]
   -- 1. Let `u ∈ [0,1]^d` with `∃ a ∈ I : u_a = 0`. We distinguish two cases:
@@ -429,7 +429,7 @@ theorem isCopula_flashlightSum {C : (ι → ℝ) → ℝ} (hC : IsCopula C) (S :
       · -- `(1)`: `∀ A ⊆ S, A ≠ ∅ : a ∈ S̄ ⇒ a ∉ A ⇒ ∃ i ∈ A : i ≠ a`, thus
         -- `κ_{S,A}(i, u) = 1 - u_i = 0` (as `i ≠ a`), and the summand is `(-1)^|A| 0 = 0`.
         intro A hA hA0
-        obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.2 hA0
+        obtain ⟨i, hi⟩ := ne_empty_iff_nonempty.1 hA0
         have hia : i ≠ a := fun h => ha (h ▸ mem_powerset.1 hA hi)
         rw [hC.grounded _ (kappa_mem_unitCube S A (update_mem_unitCube one_mem_unitCube a ht))
           ⟨i, by simp [kappa, hi, hia]⟩, mul_zero]
@@ -438,7 +438,7 @@ theorem isCopula_flashlightSum {C : (ι → ℝ) → ℝ} (hC : IsCopula C) (S :
       -- `C^F_{α,S}(u) = (-1)^{|∅|} C_α(κ_{S,∅}(1, u), …) + (-1)^{|{a}|} C_α(κ_{S,{a}}(1, u), …)`
       -- `+ ∑_{A ⊆ S, A ≠ ∅, A ≠ {a}} (-1)^|A| C_α(κ_{S,A}(1, u), …)`
       rw [flashlightSum, sum_eq_add_of_mem ∅ {a} (empty_mem_powerset S)
-        (mem_powerset.2 (singleton_subset_iff.2 ha)) (singleton_ne_empty a).symm]
+        (mem_powerset.2 (singleton_subset_iff.2 ha)) (singleton_nonempty a).ne_empty.symm]
       · -- `(4)`: `κ_{S,∅}(a, u) = 1`; `∀ i ∈ S \ {a} : κ_{S,∅}(i, u) = 1`;
         -- `∀ i ∈ S̄ : κ_{S,∅}(i, u) = 1`.
         have hk0 : kappa S ∅ (Function.update 1 a t) = 1 := by
@@ -462,7 +462,7 @@ theorem isCopula_flashlightSum {C : (ι → ℝ) → ℝ} (hC : IsCopula C) (S :
         rintro A hA ⟨hA0, hAa⟩
         obtain ⟨i, hi, hia⟩ : ∃ i ∈ A, i ≠ a := by
           by_contra! h
-          obtain ⟨j, hj⟩ := nonempty_iff_ne_empty.2 hA0
+          obtain ⟨j, hj⟩ := ne_empty_iff_nonempty.1 hA0
           exact hAa (eq_singleton_iff_unique_mem.2 ⟨h j hj ▸ hj, h⟩)
         rw [hC.grounded _ (kappa_mem_unitCube S A (update_mem_unitCube one_mem_unitCube a ht))
           ⟨i, by simp [kappa, hi, hia]⟩, mul_zero]

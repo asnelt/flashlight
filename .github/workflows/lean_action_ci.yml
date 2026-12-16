@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
       # `lake comparator` sandboxes the build with bubblewrap, which needs unprivileged user
       # namespaces; Ubuntu restricts these through AppArmor by default.
@@ -27,11 +27,7 @@ jobs:
 
   docs:
     # Only pushes to the default branch publish the documentation.
-    # Disabled for now: a clean build with doc-gen4 v4.36.0 fails with "resource exhausted (error
-    # code: 12, not enough memory)" (https://github.com/leanprover/doc-gen4/issues/434). The fix is
-    # expected in doc-gen4 v4.37.0; after upgrading, restore the condition below.
-    # if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    if: false
+    if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -44,6 +40,6 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
       - uses: leanprover-community/docgen-action@v1
